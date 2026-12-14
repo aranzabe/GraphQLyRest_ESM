@@ -1,11 +1,11 @@
-import {valores} from '../database/basededatos.js'
+import { valores } from '../database/basededatos.js'
 
 export const enLimite = (req, res, next) => {
-    let indice = parseInt(req.params.id,10);
-    if (indice >= 0 && indice < valores.valores.length){
+    const indice = parseInt(req.params.id, 10);
+    if (indice >= 0 && indice < valores.length) {
         next();
     } else {
-        res.status(403).json({'msg' : 'No puedes pasar..'});
+        res.status(403).json({ 'msg': 'No puedes pasar..' });
     }
 }
 

@@ -1,138 +1,260 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cliente GraphQL</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pruebas GraphQL y REST</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; max-width: 980px; }
+    h1 { margin-bottom: 4px; }
+    p.sub { color: #555; margin-top: 0; }
+    section { border: 1px solid #ccc; padding: 12px; margin: 14px 0; border-radius: 6px; }
+    section h2 { margin-top: 0; font-size: 1.1rem; }
+    label { display: block; margin-top: 8px; font-size: 0.9rem; }
+    input { padding: 6px; margin-top: 2px; width: 100%; max-width: 280px; box-sizing: border-box; }
+    button { margin-top: 10px; padding: 8px 12px; cursor: pointer; margin-right: 6px; }
+    pre { background: #eee; padding: 12px; white-space: pre-wrap; word-break: break-word; min-height: 120px; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .row > div { min-width: 180px; }
+    .tag { display: inline-block; font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; background: #ddd; margin-left: 6px; vertical-align: middle; }
+  </style>
 </head>
 <body>
+  <h1>Pruebas GraphQL y REST</h1>
+  <p class="sub">GraphQL: <code>http://localhost:9090/graphql</code> · REST: <code>http://localhost:9090/api</code>. Abre desde <code>http://localhost:9090/</code>.</p>
 
-  <h1>Cliente GraphQL</h1>
+  <h2>GraphQL <span class="tag">/graphql</span></h2>
 
-  <button onclick="obtenerPersonas()">Obtener Personas</button>
-  <button onclick="obtenerPersonaPorId()">Obtener Persona por ID</button>
-  <button onclick="agregarPersona()">Agregar Persona</button>
-  <button onclick="eliminarPersona()">Eliminar Persona</button>
-  <button onclick="actualizarPersona()">Actualizar Persona</button>
+  <section>
+    <h2>Query: personas (todas)</h2>
+    <button type="button" id="btnPersonas">Listar personas</button>
+  </section>
 
-  <div id="resultado"></div>
+  <section>
+    <h2>Query: persona por id</h2>
+    <label>id (Int)</label>
+    <input type="number" id="qId" value="2" />
+    <br />
+    <button type="button" id="btnPersona">Obtener persona</button>
+  </section>
+
+  <section>
+    <h2>Mutation: agregarPersona</h2>
+    <div class="row">
+      <div><label>id</label><input type="number" id="aId" value="10" /></div>
+      <div><label>nombre</label><input type="text" id="aNombre" value="Ana" /></div>
+      <div><label>edad</label><input type="number" id="aEdad" value="30" /></div>
+    </div>
+    <button type="button" id="btnAgregar">Agregar</button>
+  </section>
+
+  <section>
+    <h2>Mutation: actualizarPersona</h2>
+    <p style="margin:0 0 8px;font-size:0.9rem;color:#555;">id obligatorio. nombre y/o edad opcionales.</p>
+    <div class="row">
+      <div><label>id</label><input type="number" id="uId" value="2" /></div>
+      <div><label>nombre (opcional)</label><input type="text" id="uNombre" placeholder="vacío = no cambia" /></div>
+      <div><label>edad (opcional)</label><input type="number" id="uEdad" placeholder="vacío = no cambia" /></div>
+    </div>
+    <button type="button" id="btnActualizar">Actualizar</button>
+  </section>
+
+  <section>
+    <h2>Mutation: eliminarPersona</h2>
+    <label>id</label>
+    <input type="number" id="dId" value="10" />
+    <br />
+    <button type="button" id="btnEliminar">Eliminar</button>
+  </section>
+
+  <h2>REST <span class="tag">/api</span></h2>
+
+  <section>
+    <h2>GET todas las personas</h2>
+    <button type="button" id="rListar">GET /api</button>
+  </section>
+
+  <section>
+    <h2>GET persona por id</h2>
+    <label>id</label>
+    <input type="number" id="rGetId" value="2" />
+    <br />
+    <button type="button" id="rGet">GET /api/:id</button>
+  </section>
+
+  <section>
+    <h2>POST crear persona</h2>
+    <div class="row">
+      <div><label>id</label><input type="number" id="rPostId" value="10" /></div>
+      <div><label>nombre</label><input type="text" id="rPostNombre" value="Ana" /></div>
+      <div><label>edad</label><input type="number" id="rPostEdad" value="30" /></div>
+    </div>
+    <button type="button" id="rPost">POST /api</button>
+  </section>
+
+  <section>
+    <h2>PUT actualizar persona</h2>
+    <p style="margin:0 0 8px;font-size:0.9rem;color:#555;">Body debe incluir id (como en tu API actual). nombre/edad opcionales en práctica, pero envía lo que quieras cambiar junto a id.</p>
+    <div class="row">
+      <div><label>id (ruta y body)</label><input type="number" id="rPutId" value="2" /></div>
+      <div><label>nombre</label><input type="text" id="rPutNombre" placeholder="opcional" /></div>
+      <div><label>edad</label><input type="number" id="rPutEdad" placeholder="opcional" /></div>
+    </div>
+    <button type="button" id="rPut">PUT /api/:id</button>
+  </section>
+
+  <section>
+    <h2>DELETE persona</h2>
+    <label>id</label>
+    <input type="number" id="rDelId" value="10" />
+    <br />
+    <button type="button" id="rDel">DELETE /api/:id</button>
+  </section>
+
+  <h2>Resultado</h2>
+  <pre id="out">Pulsa una operación…</pre>
 
   <script>
-    const enviarConsulta = async (query, variables = {}) => {
-      try {
-        const response = await fetch('http://localhost:9090/graphql', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            query,
-            variables,
-          }),
-        });
+    const URL_GQL = 'http://localhost:9090/graphql';
+    const URL_API = 'http://localhost:9090/api';
 
-        const data = await response.json();
-        return data;
-      } catch (error) {
-        console.error('Error al enviar la consulta GraphQL:', error);
-        return { errors: [{ message: 'Error al enviar la consulta GraphQL' }] };
+    function show(x) {
+      document.getElementById('out').textContent =
+        typeof x === 'string' ? x : JSON.stringify(x, null, 2);
+    }
+
+    function postGql(query, variables) {
+      const headers = new Headers();
+      headers.append('Content-Type', 'application/json');
+      show('Cargando...');
+      fetch(URL_GQL, {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify({ query: query, variables: variables }),
+        redirect: 'follow'
+      })
+        .then(function (r) { return r.text(); })
+        .then(function (text) {
+          try { show(JSON.parse(text)); } catch (e) { show(text); }
+        })
+        .catch(function (e) { show('Error: ' + e); });
+    }
+
+    // GraphQL
+    document.getElementById('btnPersonas').onclick = function () {
+      postGql('query {\n  personas { id nombre edad }\n}', {});
+    };
+
+    document.getElementById('btnPersona').onclick = function () {
+      var id = Number(document.getElementById('qId').value);
+      if (!Number.isInteger(id)) { show('id debe ser entero'); return; }
+      postGql('query Q($id: Int!) {\n  persona(id: $id) { id nombre edad }\n}', { id: id });
+    };
+
+    document.getElementById('btnAgregar').onclick = function () {
+      var id = Number(document.getElementById('aId').value);
+      var nombre = document.getElementById('aNombre').value.trim();
+      var edad = Number(document.getElementById('aEdad').value);
+      if (!Number.isInteger(id) || !nombre || !Number.isInteger(edad)) {
+        show('Revisa id, nombre y edad (enteros / nombre no vacío).'); return;
       }
+      postGql(
+        'mutation M($id: Int!, $nombre: String!, $edad: Int!) {\n  agregarPersona(id: $id, nombre: $nombre, edad: $edad) { id nombre edad }\n}',
+        { id: id, nombre: nombre, edad: edad }
+      );
     };
 
-    const obtenerPersonas = async () => {
-      const query = `
-        query {
-          personas {
-            id
-            nombre
-            edad
-          }
-        }
-      `;
-
-      const data = await enviarConsulta(query);
-      mostrarResultado(data);
-    };
-
-    const obtenerPersonaPorId = async () => {
-      const id = parseInt(prompt('Ingrese el ID de la persona:'));
-      console.log(id);
-      const query = `
-        query($id: Int!) {
-          persona(id: $id) {
-            id
-            nombre
-            edad
-          }
-        }
-      `;
-
-      const variables = { id };
-      const data = await enviarConsulta(query, variables);
-      mostrarResultado(data);
-    };
-
-    const agregarPersona = async () => {
-      const id = parseInt(prompt('Ingrese el ID de la persona:'));
-      const nombre = prompt('Ingrese el nombre de la persona:');
-      const edad = parseInt(prompt('Ingrese la edad de la persona:'));
-      const query = `
-        mutation($id: Int!, $nombre: String!, $edad: Int!) {
-          agregarPersona(id: $id, nombre: $nombre, edad: $edad) {
-            id
-            nombre
-            edad
-          }
-        }
-      `;
-
-      const variables = { id, nombre, edad };
-      const data = await enviarConsulta(query, variables);
-      mostrarResultado(data);
-    };
-
-    const eliminarPersona = async () => {
-      const id = parseInt(prompt('Ingrese el ID de la persona a eliminar:'));
-      const query = `
-        mutation($id: Int!) {
-          eliminarPersona(id: $id)
-        }
-      `;
-
-      const variables = { id };
-      const data = await enviarConsulta(query, variables);
-      mostrarResultado(data);
-    };
-
-    const actualizarPersona = async () => {
-      const id = parseInt(prompt('Ingrese el ID de la persona a actualizar:'));
-      const nombre = prompt('Ingrese el nuevo nombre de la persona:');
-      const edad = parseInt(prompt('Ingrese la nueva edad de la persona:'));
-      const query = `
-        mutation($id: Int!, $nombre: String, $edad: Int) {
-          actualizarPersona(id: $id, nombre: $nombre, edad: $edad) {
-            id
-            nombre
-            edad
-          }
-        }
-      `;
-
-      const variables = { id, nombre, edad };
-      const data = await enviarConsulta(query, variables);
-      mostrarResultado(data);
-    };
-
-    const mostrarResultado = (data) => {
-      const resultadoDiv = document.getElementById('resultado');
-
-      if (data.errors) {
-        resultadoDiv.innerHTML = `Error: ${JSON.stringify(data.errors, null, 2)}`;
-      } else {
-        resultadoDiv.innerHTML = JSON.stringify(data.data, null, 2);
+    document.getElementById('btnActualizar').onclick = function () {
+      var id = Number(document.getElementById('uId').value);
+      var nombre = document.getElementById('uNombre').value.trim();
+      var edadStr = document.getElementById('uEdad').value.trim();
+      if (!Number.isInteger(id)) { show('id obligatorio (entero)'); return; }
+      if (!nombre && !edadStr) { show('Pon nombre y/o edad para actualizar'); return; }
+      var vars = { id: id };
+      if (nombre) vars.nombre = nombre;
+      if (edadStr) {
+        var edad = Number(edadStr);
+        if (!Number.isInteger(edad)) { show('edad debe ser entero'); return; }
+        vars.edad = edad;
       }
+      postGql(
+        'mutation M($id: Int!, $nombre: String, $edad: Int) {\n  actualizarPersona(id: $id, nombre: $nombre, edad: $edad) { id nombre edad }\n}',
+        vars
+      );
+    };
+
+    document.getElementById('btnEliminar').onclick = function () {
+      var id = Number(document.getElementById('dId').value);
+      if (!Number.isInteger(id)) { show('id debe ser entero'); return; }
+      postGql('mutation M($id: Int!) {\n  eliminarPersona(id: $id)\n}', { id: id });
+    };
+
+    // REST
+    function restFetch(url, options) {
+      show('Cargando...');
+      fetch(url, options)
+        .then(function (r) {
+          return r.text().then(function (t) {
+            var data;
+            try { data = t ? JSON.parse(t) : '(sin cuerpo)'; } catch (e) { data = t; }
+            if (!r.ok) show({ httpStatus: r.status, body: data });
+            else show(data);
+          });
+        })
+        .catch(function (e) { show('Error: ' + e); });
+    }
+
+    document.getElementById('rListar').onclick = function () {
+      restFetch(URL_API, { method: 'GET', headers: { 'Accept': 'application/json' } });
+    };
+
+    document.getElementById('rGet').onclick = function () {
+      var id = document.getElementById('rGetId').value.trim();
+      if (id === '') { show('Indica id'); return; }
+      restFetch(URL_API + '/' + encodeURIComponent(id), { method: 'GET', headers: { 'Accept': 'application/json' } });
+    };
+
+    document.getElementById('rPost').onclick = function () {
+      var id = Number(document.getElementById('rPostId').value);
+      var nombre = document.getElementById('rPostNombre').value.trim();
+      var edad = Number(document.getElementById('rPostEdad').value);
+      if (!Number.isInteger(id) || !nombre || !Number.isInteger(edad)) {
+        show('Revisa id, nombre y edad'); return;
+      }
+      restFetch(URL_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ id: id, nombre: nombre, edad: edad })
+      });
+    };
+
+    document.getElementById('rPut').onclick = function () {
+      var id = Number(document.getElementById('rPutId').value);
+      if (!Number.isInteger(id)) { show('id inválido'); return; }
+      var nombre = document.getElementById('rPutNombre').value.trim();
+      var edadStr = document.getElementById('rPutEdad').value.trim();
+      var body = { id: id };
+      if (nombre) body.nombre = nombre;
+      if (edadStr) {
+        var edad = Number(edadStr);
+        if (!Number.isInteger(edad)) { show('edad debe ser entero'); return; }
+        body.edad = edad;
+      }
+      restFetch(URL_API + '/' + encodeURIComponent(id), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(body)
+      });
+    };
+
+    document.getElementById('rDel').onclick = function () {
+      var id = document.getElementById('rDelId').value.trim();
+      if (id === '') { show('Indica id'); return; }
+      restFetch(URL_API + '/' + encodeURIComponent(id), {
+        method: 'DELETE',
+        headers: { 'Accept': 'application/json' }
+      });
     };
   </script>
-
 </body>
 </html>

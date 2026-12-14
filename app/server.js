@@ -3,7 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import { ApolloServer } from '@apollo/server';
 // import { expressMiddleware } from '@apollo/server/express'
-import { expressMiddleware } from '@as-integrations/express4';
+import { expressMiddleware } from '@as-integrations/express5';
 import typeDefs from '../typeDefs/typeDefs.js';
 import resolvers from '../resolvers/resolvers.js';
 import {router as userRoutes} from '../routes/userRoutes.js';
@@ -70,7 +70,6 @@ class Server {
             console.log(kleur.blue(`🔵 Servidor API Rest escuchando en: ${process.env.URL}:${process.env.PORT}${this.usuariosPath}`));
             console.log(kleur.yellow(`🌎 Página de prueba escuchando en: ${process.env.URL}:${process.env.PORT}`));
         })
-        this.applyGraphQLMiddleware()
     }
 }
 
